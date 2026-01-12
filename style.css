@@ -1,0 +1,149 @@
+
+@media (min-width: 480px) and (max-width: 767px){
+  .flex{
+    flex-direction: column;
+    align-items: center;
+  }
+  .grid{
+    grid-template-rows: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+:root{
+  --primary-color: #1CB5E0;
+  --secondary-color: #000046;
+}
+body{
+  background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+  font-family: Arial, Helvetica, sans-serif;
+}
+nav ul{
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  font-size: 16px;
+}
+nav ul li a{
+  color: white;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+.flex{
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.1);
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 30px;
+}
+.card{
+  background-color: rgba(255, 255, 255, 0.2);
+  width: 150px;
+  height: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-size: 2em;
+  line-height: normal;
+  transition: transform 0.3s ease;
+
+}
+.grow1{
+  flex-grow: 3;
+}
+.grow2{
+  flex-grow: 2;
+}
+.grow3{
+  flex-shrink: 2;
+}
+.grow4{
+  flex-shrink: 1;
+}
+.grow5{
+  flex-shrink: 1;
+}
+.grow6{
+  flex-grow: 2;
+}
+.grow7{
+  flex-shrink: 1;
+}
+.grow8{
+  flex-grow: 3;
+}
+.grow9{
+  flex-grow: 2;
+}
+.grow10{
+  flex-basis: 200px
+}
+.card:hover{
+  transform: scale(1.1);
+  -webkit-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  -o-transform: scale(1.1);
+}
+
+.grid{
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  background-color: royalblue;
+  padding: 30px;
+}
+
+.item{
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-size: 2em;
+  line-height: normal;
+}
+.t1{
+  grid-column: span 3;
+}
+.t2{
+  grid-row: span 2;
+}
+.t3{
+  grid-row: span 2;
+  grid-column:  2;
+  
+}
+.t4{
+  grid-row: span 2;
+}
+.t5{
+  grid-column: span 3;
+  grid-row: span 2;
+}
+.t6{
+  grid-row: span 3;
+  grid-column: span 2;
+}
+.t7{
+  grid-row: span 3;
+}
+.t8{
+  grid-column: span 3;
+  grid-row: span 3;
+}
+
+p{
+  font-size: large;
+  color: white;
+  text-align: center;
+  margin-top: 20px;}
