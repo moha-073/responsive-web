@@ -3,63 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Design</title>
+    <title>Responsive Movie Website</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Welcome to My Responsive Website</h1>
-    </header>
+
     <nav>
+        <div class="logo">
+            <img src="images/movie-icon.jpg" alt="CineVerse logo" 
+            class="movie-icon"
+            />
+            <span class="logo-title">CineVerse</span>
+        </div>
         <ul>
-            <li><a href="#home">Home</a></li>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#movies">Movies</a></li>
+            <li><a href="#genres">Genres</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
         </ul>
-    </nav>
-    <main>
-        <section id="home">
-            <h2>Home</h2>
-            <p>This is the home section of the website.</p>
-            <div class="flex">
-                <div class="card grow1">card 1</div>
-                <div class="card grow2">card 2</div>
-                <div class="card grow3">card 3</div>
-                <div class="card grow4">card 4</div>
-                <div class="card grow5">card 5</div>
-                <div class="card grow6">card 6</div>
-                <div class="card grow7">card 7</div>
-                <div class="card grow8">card 8</div>
-                <div class="card grow9">card 9</div>
-                <div class="card grow10">card 10</div>
+        <button id="btn-Search">🔍 Search</button>
+    </nav> 
+
+    
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-label">FEATURED MOVIE</p>
+            <h1>DUNE: PART TWO</h1>
+            <div class="hero-meta">
+                <span>★ 8.6</span>
+                <span>2024</span>
+                <span>2h 46min</span>
+                <span>Sci-Fi</span>
             </div>
-        </section>
-        <section id="about">
-            <h2>About</h2>
-            <p>This section contains information about us.</p>
-            <div class="grid">
-                <div class="item t1">Item 1</div>
-                <div class="item t2">Item 2</div>
-                <div class="item t3">Item 3</div>
-                <div class="item t4">Item 4</div>
-                <div class="item t5">Item 5</div>
-                <div class="item t6">Item 6</div>
-                <div class="item t7">Item 7</div>
-                <div class="item t8">Item 8</div>
+            <p class="hero-description">
+                Paul Atreides unites with Chani and the Fremen while seeking
+            revenge against the conspirators who destroyed his family.
+            </p>
+            <div class="hero-buttons">
+                <button id="heroTrailer">▶ Watch Trailer</button>
+                <button id="heroDetails">More Details</button>
             </div>
-        </section>
-        <section id="services">
-            <h2>Services</h2>
-            <p>Details about the services we offer can be found here.</p>
-        </section>
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Get in touch with us through this section.</p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2024 My Responsive Website</p>
+        </div>
+        
+
+
+    </section>
+
+    <div class="movie">
+        <input type="text" id="movieSearch" placeholder="Search for a movie">
+    <button id="btn">Search</button>
+    </div>
+
+    <section id="movies">
+        <h2>Search Results</h2>
+        <div id="results"></div>
+    </section>
+
+    <section id="genres" class="genres-section">
+        <div class="section-heading">
+            <p>EXPLORE</p>
+            <h2>Browse by Genre</h2>
+        </div>
+        <div class="genre-grid">
+            <button class="genre-card">🎬 Action</button>
+            <button class="genre-card">🚀 Sci-Fi</button>
+            <button class="genre-card">😂 Comedy</button>
+            <button class="genre-card">❤️ Romance</button>
+            <button class="genre-card">👻 Horror</button>
+            <button class="genre-card">🎭 Drama</button>
+            <button class="genre-card">🕵️ Thriller</button>
+            <button class="genre-card">🧙 Fantasy</button>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+
+        
+        <div class="about-text">
+        <p class="about-label">ABOUT CINEVERSE </p>
+        <h2>Your gateway to the world of movies.</h2>
+        <p>
+            CineVerse is a movie discovery experience built for people who love exploring great films. Search for movies, discover detailed information, explore genres and watch available trailers all in one place.
+        </p>
+        <p>
+            Powered by the OMDb API, CineVerse makes it easy to discover information about movies from different genres and years.
+        </p>
+    </div>
+    <div class="about-stats">
+        <div>
+            <strong>1000+</strong>
+            <span>Movies searchable</span>
+        </div>
+        <div>
+            <strong>8+</strong>
+            <span>Genres</span>
+        </div>
+        <div>
+            <strong>24/7</strong>
+            <span>Movie discovery</span>
+        </div>
+        </div>
+    </div>
+
+    </section>
+    
+    
+
+    <div id="movieModal" class="movie-modal">
+        <div class="modal-content">
+            <button id="closeModal" class="close-modal">X</button>
+            <div class="modal-body">
+                <div class="modal-poster">
+                    <img id="modalPoster" src="images/no-image.png" alt="Movie poster" />
+                </div>
+                <div class="modal-info">
+                    <p class="modal-label">MOVIE DETAILS </p>
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span id="modalYear"></span>
+                        <span id="modalType"></span>
+                        <span id="modalRuntime"></span>
+                    </div>
+                    <p id="modalGenre"></p>
+                    <p id="modalPlot">Loading movie details...</p>
+                    <p id="modalDirector"></p>
+                    <p id="modalActors"></p>
+
+                    <button id="trailerBtn">
+                        ▶ Watch Trailer
+                    </button>
+                </div>
+            </div>
+
+            <div id="trailerContainer" class="trailer-container">
+                <iframe
+                    id="trailerVideo"
+                    src=""
+                    title="Movie trailer"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img
+                        src="images/movie-icon.jpg"
+                        alt="CineVerse logo"
+                    />
+                    <span>CineVerse</span>
+                </div>
+                <p>Discover movies, explore new stories, and find your next favorite film.
+
+                </p>
+                <div class="footer-socials">
+                    <a href="#" arial-label = "GitHub">GH</a>
+                    <a href="#" arial-label = "LinkedIn">in</a>
+                    <a href="#" arial-label = "Instagram">IG</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="#hero">Home</a>
+                <a href="#movies">Movies</a>
+                <a href="#genres">Genres</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="footer-links">
+                <h3>Discover</h3>
+                <a href="#movies">Search Movies</a>
+                <a href="#genres">Popular Genres</a>
+                <a href="#hero">Featured Movie</a>
+                
+            </div>
+
+            <div class="footer-contact">
+                <h3>CineVerse</h3>
+                <p>🎬 Your movie discovery companion.</p>
+                <p>Powered by OMDb API.</p>
+
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 CineVerse. All rights reserved.
+            </p>
+
+            <p>
+                Built with HTML, CSS & JavaScript
+            </p>
+        </div>
+        
     </footer>
 
     <script src="script.js"></script>
